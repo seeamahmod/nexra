@@ -1,0 +1,39 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="1200" height="520" viewBox="0 0 1200 520" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="[parallax 0.1] Grid pattern" clip-path="url(#clip0_0_13)">
+<path id="Vector" d="M0 0V520" stroke="white" stroke-opacity="0.07"/>
+<path id="Vector_2" d="M60 0V520" stroke="white" stroke-opacity="0.07"/>
+<path id="Vector_3" d="M120 0V520" stroke="white" stroke-opacity="0.07"/>
+<path id="Vector_4" d="M180 0V520" stroke="white" stroke-opacity="0.07"/>
+<path id="Vector_5" d="M240 0V520" stroke="white" stroke-opacity="0.07"/>
+<path id="Vector_6" d="M300 0V520" stroke="white" stroke-opacity="0.07"/>
+<path id="Vector_7" d="M360 0V520" stroke="white" stroke-opacity="0.07"/>
+<path id="Vector_8" d="M420 0V520" stroke="white" stroke-opacity="0.07"/>
+<path id="Vector_9" d="M480 0V520" stroke="white" stroke-opacity="0.07"/>
+<path id="Vector_10" d="M540 0V520" stroke="white" stroke-opacity="0.07"/>
+<path id="Vector_11" d="M600 0V520" stroke="white" stroke-opacity="0.07"/>
+<path id="Vector_12" d="M660 0V520" stroke="white" stroke-opacity="0.07"/>
+<path id="Vector_13" d="M720 0V520" stroke="white" stroke-opacity="0.07"/>
+<path id="Vector_14" d="M780 0V520" stroke="white" stroke-opacity="0.07"/>
+<path id="Vector_15" d="M840 0V520" stroke="white" stroke-opacity="0.07"/>
+<path id="Vector_16" d="M900 0V520" stroke="white" stroke-opacity="0.07"/>
+<path id="Vector_17" d="M960 0V520" stroke="white" stroke-opacity="0.07"/>
+<path id="Vector_18" d="M1020 0V520" stroke="white" stroke-opacity="0.07"/>
+<path id="Vector_19" d="M1080 0V520" stroke="white" stroke-opacity="0.07"/>
+<path id="Vector_20" d="M1140 0V520" stroke="white" stroke-opacity="0.07"/>
+<path id="Vector_21" d="M1200 0V520" stroke="white" stroke-opacity="0.07"/>
+<path id="Vector_22" d="M0 0H1200" stroke="white" stroke-opacity="0.07"/>
+<path id="Vector_23" d="M0 60H1200" stroke="white" stroke-opacity="0.07"/>
+<path id="Vector_24" d="M0 120H1200" stroke="white" stroke-opacity="0.07"/>
+<path id="Vector_25" d="M0 180H1200" stroke="white" stroke-opacity="0.07"/>
+<path id="Vector_26" d="M0 240H1200" stroke="white" stroke-opacity="0.07"/>
+<path id="Vector_27" d="M0 300H1200" stroke="white" stroke-opacity="0.07"/>
+<path id="Vector_28" d="M0 360H1200" stroke="white" stroke-opacity="0.07"/>
+<path id="Vector_29" d="M0 420H1200" stroke="white" stroke-opacity="0.07"/>
+<path id="Vector_30" d="M0 480H1200" stroke="white" stroke-opacity="0.07"/>
+</g>
+<defs>
+<clipPath id="clip0_0_13">
+<rect width="1200" height="520" fill="white"/>
+</clipPath>
+</defs>
+</svg>
