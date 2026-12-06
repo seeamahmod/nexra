@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import heroImg from "../assets/img/hero-mountains.webp";
 import ayesha from "../assets/img/avatar-ayesha.webp";
 import marcus from "../assets/img/avatar-marcus.webp";
@@ -18,7 +18,7 @@ import {
   ShieldCheckOutline18,
   TargetOutline18,
 } from "../components/icons";
-import { Avatar, BrandMark, ButtonLink, cx, StatusPill, type IconType } from "../components/ui";
+import { Avatar, BrandMark, ButtonLink, StatusPill, type IconType } from "../components/ui";
 
 function PersonTag({ src, label }: { src: string; label: string }) {
   return (
@@ -45,129 +45,141 @@ const rows: Row[] = [
   { who: "Sara Lindqvist", src: sara, task: "Updated shipping address", status: "Resolved", tone: "green", time: "4m" },
 ];
 
-const filters = ["All", "Needs review", "Done"] as const;
-
+/**
+ * Static product shot. Always rendered at its 1040px desktop size and scaled
+ * down as one piece (like an image) on smaller screens — never reflowed, and
+ * not interactive (inert + hidden from assistive tech, described by the wrapper).
+ */
 function Dashboard() {
-  const [filter, setFilter] = useState<(typeof filters)[number]>("All");
-  // Small "live" tick so the activity table feels alive without real data.
-  const [pulse, setPulse] = useState(0);
-  useEffect(() => {
-    const id = window.setInterval(() => setPulse((p) => (p + 1) % rows.length), 2600);
-    return () => window.clearInterval(id);
-  }, []);
-  const visible = rows.filter((r) => (filter === "All" ? true : filter === "Done" ? r.tone === "green" : r.tone === "amber"));
-
   return (
-    <div className="rounded-[20px] border border-line bg-white text-left">
-      {/* App bar */}
-      <div className="flex items-center justify-between border-b border-line px-4 py-3.5 sm:px-5">
-        <div className="flex items-center gap-7">
-          <div className="flex items-center gap-2">
-            <BrandMark size={24} />
-            <span className="text-[15px] font-semibold">Nexra</span>
+    <div className="w-[1040px] rounded-[28px] border-[1.5px] border-white/90 bg-white/55 p-2.5 text-left shadow-panel backdrop-blur-[10px]">
+      <div className="rounded-[20px] border border-line bg-white">
+        {/* App bar */}
+        <div className="flex items-center justify-between border-b border-line px-5 py-3.5">
+          <div className="flex items-center gap-7">
+            <div className="flex items-center gap-2">
+              <BrandMark size={24} />
+              <span className="text-[15px] font-semibold">Nexra</span>
+            </div>
+            <div className="flex items-center gap-7 text-[12px] font-medium text-muted">
+              <span>Overview</span>
+              <span className="font-semibold text-brand">Agents</span>
+              <span>Approvals</span>
+              <span>Reports</span>
+              <span>Settings</span>
+            </div>
           </div>
-          <nav aria-label="Product preview" className="hidden items-center gap-7 text-[12px] font-medium text-muted md:flex">
-            <span>Overview</span>
-            <span className="font-semibold text-brand">Agents</span>
-            <span>Approvals</span>
-            <span>Reports</span>
-            <span>Settings</span>
-          </nav>
+          <div className="flex items-center gap-2.5">
+            <span className="flex items-center gap-1.5 rounded-full bg-soft px-3 py-[7px] text-[11px] text-muted">
+              <MagnifierOutline18 width={13} height={13} />
+              Search agents, tasks…
+            </span>
+            <BellOutline18 width={16} height={16} className="text-body" />
+            <div className="flex">
+              {[ayesha, marcus, sofia].map((s, i) => (
+                <Avatar key={s} src={s} size={26} className={i < 2 ? "-mr-2" : ""} />
+              ))}
+            </div>
+          </div>
         </div>
-        <div className="flex items-center gap-2.5">
-          <span className="hidden items-center gap-1.5 rounded-full bg-soft px-3 py-[7px] text-[11px] text-muted sm:flex">
-            <MagnifierOutline18 width={13} height={13} aria-hidden="true" />
-            Search agents, tasks…
-          </span>
-          <BellOutline18 width={16} height={16} aria-hidden="true" className="text-body" />
-          <div className="flex">
-            {[ayesha, marcus, sofia].map((s, i) => (
-              <Avatar key={s} src={s} size={26} className={i < 2 ? "-mr-2" : ""} />
+        {/* Body */}
+        <div className="flex gap-4 rounded-b-[20px] bg-soft p-5">
+          <div className="flex w-[300px] shrink-0 flex-col gap-2.5">
+            <div className="flex items-center justify-between">
+              <p className="text-[14px] font-semibold">Agents on shift</p>
+              <span className="flex items-center gap-1 rounded-full bg-brand px-2.5 py-1 text-[11px] font-semibold text-white">
+                <PlusOutline18 width={11} height={11} strokeWidth={2.2} />
+                New
+              </span>
+            </div>
+            {agents.map((a) => (
+              <div key={a.name} className="flex items-center gap-2.5 rounded-[14px] border border-line bg-white p-3">
+                <span className="flex size-9 shrink-0 items-center justify-center rounded-[10px]" style={{ background: a.bg, color: a.tone }}>
+                  <a.icon width={18} height={18} />
+                </span>
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-center gap-1.5">
+                    <p className="text-[13px] font-semibold">{a.name}</p>
+                    <span className="rounded-full bg-soft px-1.5 py-px text-[10px] font-semibold text-body">{a.team}</span>
+                  </div>
+                  <p className="text-[11px] text-muted">{a.stat}</p>
+                </div>
+                <span className="rounded-full bg-green-soft px-2 py-[3px] text-[10px] font-semibold text-green">{a.score}</span>
+              </div>
+            ))}
+          </div>
+          <div className="min-w-0 flex-1 overflow-hidden rounded-[14px] border border-line bg-white">
+            <div className="flex items-center justify-between px-4 py-3.5">
+              <div className="flex items-center gap-2">
+                <p className="text-[14px] font-semibold">Live activity</p>
+                <StatusPill size="xs">Live</StatusPill>
+              </div>
+              <div className="flex rounded-full bg-soft p-[3px] text-[10px] font-semibold">
+                <span className="rounded-full bg-white px-2.5 py-[5px] text-ink shadow-[0_1px_1.5px_rgba(15,23,51,0.08)]">All</span>
+                <span className="px-2.5 py-[5px] text-muted">Needs review</span>
+                <span className="px-2.5 py-[5px] text-muted">Done</span>
+              </div>
+            </div>
+            <div className="flex items-center border-t border-line bg-soft px-4 py-2.5 text-[10px] font-semibold text-muted">
+              <span className="w-[150px] shrink-0">CUSTOMER</span>
+              <span className="flex-1">TASK</span>
+              <span className="w-[96px] shrink-0">STATUS</span>
+              <span className="w-[40px] shrink-0">TIME</span>
+            </div>
+            {rows.map((r) => (
+              <div key={r.who} className="flex items-center border-t border-line px-4 py-2.5 text-[12px]">
+                <span className="flex w-[150px] shrink-0 items-center gap-1.5">
+                  <Avatar src={r.src} size={22} />
+                  <span className="truncate font-semibold">{r.who}</span>
+                </span>
+                <span className="min-w-0 flex-1 truncate text-body">{r.task}</span>
+                <span className="w-[96px] shrink-0">
+                  <StatusPill size="xs" tone={r.tone}>
+                    {r.status}
+                  </StatusPill>
+                </span>
+                <span className="w-[40px] shrink-0 text-body">{r.time}</span>
+              </div>
             ))}
           </div>
         </div>
       </div>
-      {/* Body */}
-      <div className="flex flex-col gap-4 rounded-b-[20px] bg-soft p-4 sm:p-5 md:flex-row">
-        <div className="flex w-full shrink-0 flex-col gap-2.5 md:w-[300px]">
-          <div className="flex items-center justify-between">
-            <p className="text-[14px] font-semibold">Agents on shift</p>
-            <span className="flex items-center gap-1 rounded-full bg-brand px-2.5 py-1 text-[11px] font-semibold text-white">
-              <PlusOutline18 width={11} height={11} strokeWidth={2.2} aria-hidden="true" />
-              New
-            </span>
-          </div>
-          {agents.map((a) => (
-            <div key={a.name} className="flex items-center gap-2.5 rounded-[14px] border border-line bg-white p-3 transition-transform duration-300 hover:-translate-y-0.5">
-              <span className="flex size-9 shrink-0 items-center justify-center rounded-[10px]" style={{ background: a.bg, color: a.tone }}>
-                <a.icon width={18} height={18} aria-hidden="true" />
-              </span>
-              <div className="min-w-0 flex-1">
-                <div className="flex items-center gap-1.5">
-                  <p className="text-[13px] font-semibold">{a.name}</p>
-                  <span className="rounded-full bg-soft px-1.5 py-px text-[10px] font-semibold text-body">{a.team}</span>
-                </div>
-                <p className="text-[11px] text-muted">{a.stat}</p>
-              </div>
-              <span className="rounded-full bg-green-soft px-2 py-[3px] text-[10px] font-semibold text-green">{a.score}</span>
-            </div>
-          ))}
-        </div>
-        <div className="min-w-0 flex-1 overflow-hidden rounded-[14px] border border-line bg-white">
-          <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3.5">
-            <div className="flex items-center gap-2">
-              <p className="text-[14px] font-semibold">Live activity</p>
-              <StatusPill size="xs" live>
-                Live
-              </StatusPill>
-            </div>
-            <div role="tablist" aria-label="Filter activity" className="flex rounded-full bg-soft p-[3px]">
-              {filters.map((f) => (
-                <button
-                  key={f}
-                  type="button"
-                  role="tab"
-                  aria-selected={filter === f}
-                  onClick={() => setFilter(f)}
-                  className={cx(
-                    "rounded-full px-2.5 py-[5px] text-[10px] font-semibold transition-colors duration-300",
-                    filter === f ? "bg-white text-ink shadow-[0_1px_1.5px_rgba(15,23,51,0.08)]" : "text-muted hover:text-ink",
-                  )}
-                >
-                  {f}
-                </button>
-              ))}
-            </div>
-          </div>
-          <div className="flex items-center border-t border-line bg-soft px-4 py-2.5 text-[10px] font-semibold text-muted">
-            <span className="w-[130px] shrink-0 sm:w-[150px]">CUSTOMER</span>
-            <span className="hidden flex-1 sm:block">TASK</span>
-            <span className="ml-auto w-[96px] shrink-0 sm:ml-0">STATUS</span>
-            <span className="w-[40px] shrink-0">TIME</span>
-          </div>
-          {visible.map((r, i) => (
-            <div
-              key={r.who}
-              className={cx(
-                "flex items-center border-t border-line px-4 py-2.5 text-[12px] transition-colors duration-700",
-                rows.indexOf(r) === pulse && "bg-[#f5f7ff]",
-              )}
-              style={{ animationDelay: `${i * 60}ms` }}
-            >
-              <span className="flex w-[130px] shrink-0 items-center gap-1.5 sm:w-[150px]">
-                <Avatar src={r.src} size={22} />
-                <span className="truncate font-semibold">{r.who}</span>
-              </span>
-              <span className="hidden min-w-0 flex-1 truncate text-body sm:block">{r.task}</span>
-              <span className="ml-auto w-[96px] shrink-0 sm:ml-0">
-                <StatusPill size="xs" tone={r.tone}>
-                  {r.status}
-                </StatusPill>
-              </span>
-              <span className="w-[40px] shrink-0 text-body">{r.time}</span>
-            </div>
-          ))}
-        </div>
+    </div>
+  );
+}
+
+const SHOT_W = 1040;
+/** Bottom overhang (px at full size) that the hero card clips, as in the Figma. */
+const SHOT_OVERHANG = 72;
+
+/** Scales a fixed-width child to the available width, exactly like an <img>. */
+function ScaledShot() {
+  const wrapRef = useRef<HTMLDivElement>(null);
+  const shotRef = useRef<HTMLDivElement>(null);
+  const [box, setBox] = useState({ scale: 1, height: 0 });
+  useEffect(() => {
+    const wrap = wrapRef.current;
+    const shot = shotRef.current;
+    if (!wrap || !shot) return;
+    const measure = () => {
+      const scale = Math.min(1, wrap.clientWidth / SHOT_W);
+      setBox({ scale, height: shot.offsetHeight * scale });
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(wrap);
+    return () => ro.disconnect();
+  }, []);
+  return (
+    <div
+      ref={wrapRef}
+      role="img"
+      aria-label="Nexra dashboard showing four agents on shift and a live activity feed of resolved tasks"
+      className="pointer-events-none relative mx-auto w-full max-w-[1040px] select-none"
+      style={{ height: box.height || undefined, marginBottom: -SHOT_OVERHANG * box.scale }}
+    >
+      <div ref={shotRef} inert aria-hidden="true" className="absolute top-0 left-0 origin-top-left" style={{ transform: `scale(${box.scale})` }}>
+        <Dashboard />
       </div>
     </div>
   );
@@ -235,10 +247,8 @@ export default function Hero() {
           </div>
 
           {/* Product preview: overflows the bottom of the card like the design */}
-          <div className="animate-fade-up relative mx-auto mt-12 -mb-24 max-w-[1040px] [animation-delay:340ms] sm:-mb-20 lg:mt-[43px] lg:-mb-[72px]">
-            <div className="rounded-[22px] border-[1.5px] border-white/90 bg-white/55 p-2 shadow-panel backdrop-blur-[10px] sm:rounded-[28px] sm:p-2.5">
-              <Dashboard />
-            </div>
+          <div className="animate-fade-up relative mt-10 [animation-delay:340ms] sm:mt-12 lg:mt-[43px]">
+            <ScaledShot />
           </div>
         </div>
       </div>
